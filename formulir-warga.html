@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prapendaftaran Adminduk Online — Desa Tambak Sari Panji</title>
+<style>
+:root{--petrol:#0b3a3a;--teal:#158a7d;--teal2:#1fb8a3;--gold:#e6a11c;--gold2:#f8cd5e;--red:#dc3f36;--green:#12925c;--paper:#f5f0e4;--card:#fffdf7;--line:#e2d9c5;--ink:#162624;--ink2:#4a5c58;--ink3:#7b8d88}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.55}
+header{background:linear-gradient(120deg,var(--petrol),var(--teal));color:#fff;padding:26px 20px;text-align:center}
+header h1{font-size:22px;letter-spacing:.02em}header p{font-size:12.5px;color:#c3e5dd;margin-top:5px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:var(--ink2)}
+.tabs button.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px -14px rgba(11,58,58,.25)}
+h2{font-size:16px;color:var(--petrol);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.grid .sp{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,184,163,.18)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.svc button{padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:left;font-size:13px;font-weight:700;color:var(--ink2)}
+.svc button small{display:block;font-weight:500;font-size:11px;color:var(--ink3);margin-top:2px}
+.svc button.on{border-color:var(--teal);background:#e0f3ef;color:var(--petrol)}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--petrol));color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.5}
+.note{font-size:12px;color:var(--ink3);margin-top:9px}
+.err{background:#fce8e6;border:1px solid #f0bdb8;color:#a62d25;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:12px;display:none}
+.ok{background:#e0f5ea;border:1px solid #a9dcc2;color:#0b6b45;border-radius:12px;padding:16px;text-align:center}
+.ok .tiket{font-family:ui-monospace,monospace;font-size:24px;font-weight:800;letter-spacing:.08em;color:var(--petrol);margin:8px 0}
+.status{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.st-BARU{background:#e7eefc;color:#1c4db8}.st-DIPROSES{background:#fdf2d8;color:#8a5a06}.st-SELESAI{background:#e0f5ea;color:#0b6b45}.st-DITOLAK{background:#fce8e6;color:#a62d25}
+details{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}summary{font-size:13px;font-weight:700;color:var(--teal);cursor:pointer}
+.lamp{font-size:12.5px;color:var(--ink2);background:var(--paper);border-radius:10px;padding:10px 12px;margin-top:10px}
+@media print{.tabs,.btn,.no-print{display:none!important}}
+@media (max-width:560px){.grid,.svc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>PRAPENDAFTARAN ADMINDUK ONLINE</h1>
+  <p>Desa Tambak Sari Panji · Kec. Sungai Pandan · Kab. Hulu Sungai Utara</p>
+</header>
+<div class="wrap">
+  <div class="tabs no-print">
+    <button id="tabAjukan" class="on">Ajukan Formulir</button>
+    <button id="tabLacak">Lacak Berkas</button>
+  </div>
+
+  <div id="paneLacak" style="display:none" class="card">
+    <h2>Lacak status pengajuan</h2>
+    <input id="lacakIn" placeholder="Nomor tiket, mis. TSP-AB12CD34" style="text-transform:uppercase">
+    <button class="btn" style="margin-top:10px" id="lacakBtn">Cek Status</button>
+    <div id="lacakHasil" style="margin-top:12px"></div>
+  </div>
+
+  <div id="paneAjukan">
+    <div class="err" id="errBox"></div>
+    <div class="card">
+      <h2>1 · Pilih jenis layanan</h2>
+      <div class="svc" id="svcBox"></div>
+    </div>
+    <div class="card" id="formCard" style="display:none">
+      <h2>2 · Data pemohon</h2>
+      <div class="grid" id="identBox"></div>
+      <h2 style="margin-top:16px">3 · Rincian permohonan</h2>
+      <div class="grid" id="extraBox"></div>
+      <details><summary>Data tambahan (opsional — mempercepat verifikasi)</summary><div class="grid" id="optBox" style="margin-top:10px"></div></details>
+      <div class="lamp" id="lampBox"></div>
+      <input type="text" name="website" id="hpField" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="btn" style="margin-top:14px" id="kirimBtn">Kirim Pengajuan</button>
+      <p class="note">Data dikirim langsung ke server desa (Google Sheets privat) dan <b>tidak disimpan di peramban Anda</b>. Setelah terkirim Anda menerima nomor tiket untuk melacak status.</p>
+    </div>
+    <div class="card" id="hasilCard" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ══ ISI URL /exec DARI APPS SCRIPT DI SINI ══ */
+const CONFIG = {
+  API: 'https://script.google.com/macros/s/GANTI-DENGAN-URL-EXEC-ANDA/exec',
+  wa: '08xx-xxxx-xxxx (kontak petugas desa)'
+};
+const LAYANAN = [
+ {id:'F-1.02', n:'Peristiwa Kependudukan', d:'KK / KTP-el / KIA / perubahan data', lamp:['KK lama','KTP-el','Buku nikah / akta terkait peristiwa'], ex:[
+   {k:'jenis',l:'Jenis permohonan',t:'sel',req:1,opts:['KK Baru','KK Perubahan','KK Hilang/Rusak','KTP-el Baru','KTP-el Hilang/Rusak','KIA Baru','KIA Hilang/Rusak','Perubahan Data']},
+   {k:'keperluan',l:'Keperluan / keterangan',sp:1}]},
+ {id:'F-1.03', n:'Pindah / SKP', d:'Surat keterangan pindah antar daerah', lamp:['KK asli','KTP-el','Surat pengantar RT'], ex:[
+   {k:'tJalan',l:'Alamat tujuan (jalan/dusun)',sp:1,req:1},{k:'tDesa',l:'Desa/Kelurahan tujuan',req:1},{k:'tKec',l:'Kecamatan tujuan',req:1},{k:'tKab',l:'Kabupaten/Kota tujuan',req:1},{k:'tProv',l:'Provinsi tujuan',req:1},
+   {k:'alasan',l:'Alasan pindah',t:'sel',opts:['Pekerjaan','Pendidikan','Kesehatan','Keamanan','Perumahan','Keluarga','Lainnya']},
+   {k:'rencana',l:'Rencana pindah (tanggal)',t:'date'},{k:'pengikut',l:'Jumlah pengikut',t:'sel',opts:['0','1','2','3']},{k:'namaPengikut',l:'Nama pengikut (pisahkan koma)',sp:1}]},
+ {id:'F-1.15', n:'KK Baru', d:'Membentuk rumah tangga baru / hilang / rusak', lamp:['Fotokopi buku nikah','KK lama (bila rusak)','Surat hilang kepolisian (bila hilang)'], ex:[
+   {k:'alasan',l:'Alasan',t:'sel',req:1,opts:['Membentuk Rumah Tangga Baru','KK Hilang/Rusak','Lainnya']},
+   {k:'jumlah',l:'Jumlah anggota keluarga',t:'num'},{k:'anggota',l:'Nama anggota keluarga (satu per baris)',t:'area',sp:1}]},
+ {id:'F-1.16', n:'Perubahan KK', d:'Penambahan / pengurangan anggota', lamp:['KK lama asli','Akta kelahiran / surat pindah / akta kematian'], ex:[
+   {k:'alasan',l:'Alasan',t:'sel',req:1,opts:['Penambahan Anggota (Kelahiran/Kedatangan)','Pengurangan Anggota (Kematian/Kepindahan)','Lainnya']},
+   {k:'keterangan',l:'Keterangan perubahan',t:'area',sp:1}]},
+ {id:'KIA', n:'Kartu Identitas Anak', d:'Anak di bawah 17 tahun', lamp:['Fotokopi KK','Fotokopi akta kelahiran anak','Pas foto 2x3 (usia >5 th)','Fotokopi KTP-el orang tua'], ex:[
+   {k:'anakNama',l:'Nama anak',req:1},{k:'anakNik',l:'NIK anak',t:'num16'},{k:'anakTgl',l:'Tanggal lahir anak',t:'date',req:1},{k:'anakAkta',l:'No. akta kelahiran anak'}]},
+ {id:'F-2.01', n:'Akta (Kelahiran/Kematian)', d:'Pelaporan pencatatan sipil', lamp:['Fotokopi KK','KTP pemohon','Surat keterangan kelahiran/kematian asli','Fotokopi buku nikah'], ex:[
+   {k:'jenis',l:'Jenis pelaporan',t:'sel',req:1,opts:['Kelahiran','Kematian','Perkawinan','Perceraian','Pengakuan Anak','Perubahan Nama','Pembetulan Akta']},
+   {k:'subjekNama',l:'Nama yang dilaporkan (anak/jenazah)',sp:1},{k:'subjekTgl',l:'Tanggal peristiwa',t:'date'},{k:'subjekKet',l:'Keterangan (tempat, penolong, sebab, dll)',t:'area',sp:1}]},
+ {id:'F-1.06', n:'Perubahan Elemen Data', d:'Pendidikan, pekerjaan, agama, dll', lamp:['Fotokopi KK','KTP-el','Bukti perubahan (ijazah/SK)','Materai'], ex:[
+   {k:'elemen',l:'Elemen yang berubah',t:'sel',req:1,opts:['Pendidikan','Pekerjaan','Agama','Lainnya']},
+   {k:'semula',l:'Data semula'},{k:'menjadi',l:'Data menjadi',req:1},{k:'dasar',l:'Dasar perubahan (dokumen bukti)',req:1}]},
+ {id:'SP-PINDAH', n:'Pernyataan Pencabutan Berkas', d:'Pindah online + materai 10.000', lamp:['F-1.03','KK asli','Materai Rp10.000'], ex:[
+   {k:'tJalan',l:'Alamat tujuan (jalan/dusun)',sp:1,req:1},{k:'tDesa',l:'Desa/Kelurahan tujuan',req:1},{k:'tKec',l:'Kecamatan tujuan',req:1},{k:'tKab',l:'Kabupaten/Kota tujuan',req:1},{k:'tProv',l:'Provinsi tujuan',req:1},
+   {k:'pengikut',l:'Jumlah pengikut',t:'sel',opts:['0','1','2','3']}]},
+ {id:'SP-JENAZAH', n:'KTP-el Jenazah Tidak Ditemukan', d:'Pernyataan ahli waris', lamp:['Fotokopi KK jenazah','KTP-el ahli waris','Surat keterangan kematian'], ex:[
+   {k:'jenazahNama',l:'Nama jenazah',req:1},{k:'jenazahNik',l:'NIK jenazah',t:'num16'},{k:'hubungan',l:'Hubungan Anda dengan jenazah',req:1}]}
+];
+const IDENT=[
+ {k:'nik',l:'NIK (16 digit) *',t:'num16',req:1},{k:'nama',l:'Nama Lengkap *',req:1},
+ {k:'noKK',l:'Nomor Kartu Keluarga',t:'num16'},{k:'tempatLahir',l:'Tempat Lahir'},
+ {k:'tanggalLahir',l:'Tanggal Lahir',t:'date'},{k:'jk',l:'Jenis Kelamin',t:'sel',opts:['LAKI-LAKI','PEREMPUAN']},
+ {k:'alamat',l:'Alamat (Jalan/Dusun) *',sp:1,req:1},{k:'rt',l:'RT',t:'num'},{k:'rw',l:'RW',t:'num'},
+ {k:'hp',l:'No. HP / WA *',req:1},{k:'email',l:'Email (opsional)'}
+];
+const OPT=[
+ {k:'hubungan',l:'Hubungan dalam KK',t:'sel',opts:['Kepala Keluarga','Istri','Suami','Anak Kandung','Anak Angkat','Cucu','Orang Tua','Mertua','Famili Lain','Lainnya']},
+ {k:'kepalaKK',l:'Nama Kepala Keluarga'},{k:'statusKawin',l:'Status Perkawinan',t:'sel',opts:['Belum Kawin','Kawin','Cerai Hidup','Cerai Mati']},
+ {k:'agama',l:'Agama',t:'sel',opts:['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu','Kepercayaan']},
+ {k:'pendidikan',l:'Pendidikan Terakhir'},{k:'pekerjaan',l:'Pekerjaan'},
+ {k:'golDarah',l:'Gol. Darah',t:'sel',opts:['A','B','AB','O','Tidak Tahu']},{k:'noAkta',l:'No. Akta Kelahiran'},{k:'dusun',l:'Dusun'}
+];
+let layanan=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function field(f,box){
+  const cls=f.sp?'sp':'';
+  let inp;
+  if(f.t==='sel')inp=`<select data-k="${f.k}"><option value="">— pilih —</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+  else if(f.t==='area')inp=`<textarea rows="3" data-k="${f.k}"></textarea>`;
+  else inp=`<input data-k="${f.k}" type="${f.t==='date'?'date':f.t==='num'||f.t==='num16'?'number':'text'}" inputmode="${f.t==='num16'?'numeric':'default'}" maxlength="${f.t==='num16'?16:''}">`;
+  box.insertAdjacentHTML('beforeend',`<div class="${cls}"><label>${esc(f.l)}</label>${inp}</div>`);
+}
+function baca(box){const o={};box.querySelectorAll('[data-k]').forEach(el=>{const v=el.value.trim();if(v)o[el.dataset.k]=v});return o}
+$('#svcBox').innerHTML=LAYANAN.map((l,i)=>`<button data-i="${i}">${esc(l.n)}<small>${esc(l.d)}</small></button>`).join('');
+$('#svcBox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#svcBox button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  layanan=LAYANAN[+b.dataset.i];
+  $('#formCard').style.display='';$('#hasilCard').style.display='none';
+  const ib=$('#identBox');ib.innerHTML='';IDENT.forEach(f=>field(f,ib));
+  const eb=$('#extraBox');eb.innerHTML='';(layanan.ex||[]).forEach(f=>field(f,eb));
+  const ob=$('#optBox');ob.innerHTML='';OPT.forEach(f=>field(f,ob));
+  $('#lampBox').innerHTML='<b>Berkas yang harus dibawa saat verifikasi:</b><br>'+layanan.lamp.map(esc).join(' · ');
+});
+$('#kirimBtn').addEventListener('click',async()=>{
+  const err=$('#errBox');err.style.display='none';
+  if(!layanan){err.textContent='Pilih jenis layanan terlebih dahulu.';err.style.display='block';return}
+  const id=baca($('#identBox')),ex=baca($('#extraBox')),op=baca($('#optBox'));
+  if($('#hpField').value){return} // honeypot
+  const gagal=[];
+  [...IDENT,...(layanan.ex||[])].forEach(f=>{const src=f.k in ex?ex:f.k in id?id:op;if(f.req&&!src[f.k])gagal.push(f.l.replace(' *',''))});
+  if(!/^\d{16}$/.test(id.nik||''))gagal.push('NIK harus 16 digit');
+  if(gagal.length){err.textContent='Lengkapi: '+gagal.join(', ');err.style.display='block';return}
+  const tiket='TSP-'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
+  const payload={v:'sipadu-pub-1',ts:Date.now(),tiket,website:$('#hpField').value,
+    layanan:layanan.id,nik:id.nik,nama:id.nama,noKK:id.noKK||'',tempatLahir:id.tempatLahir||'',tanggalLahir:id.tanggalLahir||'',
+    jk:id.jk||'',alamat:id.alamat||'',rt:id.rt||'',rw:id.rw||'',hp:id.hp||'',email:id.email||'',
+    detail:Object.assign({},op,ex,id)};
+  const btn=$('#kirimBtn');btn.disabled=true;btn.textContent='Mengirim…';
+  try{
+    const r=await fetch(CONFIG.API,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain;charset=utf-8'}});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'Gagal mengirim');
+    $('#formCard').style.display='none';
+    $('#hasilCard').style.display='';
+    $('#hasilCard').innerHTML=`<div class="ok"><b>PENGAJUAN TERKIRIM</b><div class="tiket">${esc(j.tiket)}</div>
+      <p style="font-size:13px">Simpan nomor tiket ini untuk melacak status. Bawa berkas lampiran ke kantor desa untuk verifikasi & pencetakan.</p>
+      <button class="btn no-print" style="margin-top:12px" onclick="window.print()">Cetak Ringkasan</button>
+      <button class="btn no-print" style="margin-top:8px;background:var(--gold)" onclick="location.reload()">Ajukan Lagi</button></div>
+      <div id="ringkasan" style="margin-top:14px;font-size:13px"></div>`;
+    const rows=Object.entries(payload.detail).filter(([k])=>!['website'].includes(k));
+    $('#ringkasan').innerHTML='<b>Ringkasan:</b><br>'+['Layanan: '+layanan.id+' — '+layanan.n,'NIK: '+id.nik,'Nama: '+id.nama,'Alamat: '+id.alamat]
+      .concat(rows.map(([k,v])=>esc(k)+': '+esc(v))).join('<br>');
+  }catch(e2){
+    err.textContent='Gagal mengirim: '+e2.message+' — periksa koneksi, atau hubungi petugas: '+CONFIG.wa;err.style.display='block';
+  }finally{btn.disabled=false;btn.textContent='Kirim Pengajuan'}
+});
+$('#tabAjukan').addEventListener('click',()=>{$('#tabAjukan').classList.add('on');$('#tabLacak').classList.remove('on');$('#paneAjukan').style.display='';$('#paneLacak').style.display='none'});
+$('#tabLacak').addEventListener('click',()=>{$('#tabLacak').classList.add('on');$('#tabAjukan').classList.remove('on');$('#paneLacak').style.display='';$('#paneAjukan').style.display='none'});
+$('#lacakBtn').addEventListener('click',async()=>{
+  const t=$('#lacakIn').value.trim().toUpperCase();if(!t)return;
+  $('#lacakHasil').innerHTML='Mengecek…';
+  try{
+    const r=await fetch(CONFIG.API+'?t='+encodeURIComponent(t));const j=await r.json();
+    if(!j.ok){$('#lacakHasil').innerHTML='<span class="status st-DITOLAK">TIKET TIDAK DITEMUKAN</span>';return}
+    $('#lacakHasil').innerHTML=`<span class="status st-${esc(j.status)}">${esc(j.status)}</span>
+      <div style="margin-top:8px;font-size:13px"><b>${esc(j.layanan)}</b><br>Diajukan: ${esc(j.waktu)}${j.catatan?'<br>Catatan petugas: '+esc(j.catatan):''}</div>`;
+  }catch(e){$('#lacakHasil').innerHTML='Gagal menghubungi server. Coba lagi.'}
+});
+</script>
+</body>
+</html>
